@@ -1,0 +1,21 @@
+cohort	event_type	discovery_events	measurable	same_direction	pct	wilson_lo	wilson_hi	p_one_sided	significant	excluded_in_paper	note
+Brigham	SE	813	364	298	81.9	77.6	85.5	1.2627924142938789e-36	True	False	
+Brigham	MXE	229	27	23	85.2	67.5	94.1	0.0001553744077682495	True	False	
+Brigham	A3SS	87	34	29	85.3	69.9	93.6	1.9279075786471367e-05	True	False	
+Brigham	A5SS	74	25	16	64.0	44.5	79.8	0.11476147174835205	False	False	
+Brigham	RI	91	32	21	65.6	48.3	79.6	0.055092082591727376	False	False	
+Colorado	SE	813	385	311	80.8	76.5	84.4	5.797306867651474e-36	True	False	
+Colorado	MXE	229	44	38	86.4	73.3	93.6	4.715187742476701e-07	True	True	excluded: mutually exclusive exons of this cohort
+Colorado	A3SS	87	45	36	80.0	66.2	89.1	3.28733162291428e-05	True	False	
+Colorado	A5SS	74	32	26	81.2	64.7	91.1	0.0002675263676792383	True	False	
+Colorado	RI	91	53	39	73.6	60.4	83.6	0.00040116544344748206	True	False	
+Stanford	SE	813	455	345	75.8	71.7	79.5	1.3513529029025195e-29	True	False	
+Stanford	MXE	229	43	34	79.1	64.8	88.6	8.507758730047499e-05	True	False	
+Stanford	A3SS	87	45	38	84.4	71.2	92.3	1.5606548231517081e-06	True	False	
+Stanford	A5SS	74	32	20	62.5	45.3	77.1	0.10766357486136258	False	False	
+Stanford	RI	91	46	38	82.6	69.3	90.9	4.623849960694315e-06	True	False	
+Fuwai	SE	813	596	422	70.8	67.0	74.3	4.778640075812279e-25	True	False	
+Fuwai	MXE	229	89	60	67.4	57.1	76.3	0.0006676311828109687	True	True	excluded: mutually exclusive exons of this cohort
+Fuwai	A3SS	87	67	40	59.7	47.7	70.6	0.0710356897131878	False	False	
+Fuwai	A5SS	74	55	36	65.5	52.3	76.6	0.015014472705946243	True	False	
+Fuwai	RI	91	80	51	63.8	52.8	73.4	0.00915804875845816	True	False	

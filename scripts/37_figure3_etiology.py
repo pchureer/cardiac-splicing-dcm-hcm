@@ -189,7 +189,7 @@ def panel_a(ax, M, et, extra):
     ax.xaxis.grid(True, color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
     style(ax)
-    ax.set_title("A   Etiology contrasts are null", loc="left",
+    ax.set_title("A   No difference between diseases", loc="left",
                  fontsize=8.6, fontweight="bold", pad=8)
     return R
 
@@ -234,7 +234,7 @@ def panel_b(ax, et, a):
     ax.grid(True, color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
     style(ax)
-    ax.set_title("B   The null is not low power", loc="left",
+    ax.set_title("B   The comparison had power", loc="left",
                  fontsize=8.6, fontweight="bold", pad=8)
 
 
@@ -298,7 +298,7 @@ def panel_c(ax, et, a):
     ax.grid(True, color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
     style(ax)
-    ax.set_title("C   Shared program", loc="left",
+    ax.set_title("C   Same direction", loc="left",
                  fontsize=8.6, fontweight="bold", pad=8)
 
 
@@ -352,7 +352,7 @@ def main():
     panel_b(fig.add_subplot(gs[1]), et, a)
     panel_c(fig.add_subplot(gs[2]), et, a)
     fig.text(0.155, 0.085,
-             f"Significance: FDR < 0.05 and |ΔPSI| ≥ 0.10, exon-level, {et} events. "
+             f"Significance: FDR < 0.05 and |ΔPSI| ≥ 0.10, distinct {et} events. "
              f"Group sizes are matched within each cohort.\nPanel C shows events "
              f"selected on the DCM contrast, so no point falls inside |ΔPSI| < 0.10 "
              f"on the x-axis (dotted guides).",

@@ -8,11 +8,11 @@ authors:
     given-names: Chureerat
     email: chureerat.phokaew@gmail.com
 license: MIT
-doi: 10.5281/zenodo.23681815
+doi: 10.5281/zenodo.25318954
 repository-code: "https://github.com/pchureer/cardiac-splicing-dcm-hcm"
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.23681815
+    value: 10.5281/zenodo.25318954
     description: "Zenodo archive of this repository and the event-level tables"
 keywords:
   - alternative splicing
@@ -21,3 +21,5 @@ keywords:
   - hypertrophic cardiomyopathy
   - rMATS
   - RBM20
+version: "1.1"
+date-released: "2026-12-17"

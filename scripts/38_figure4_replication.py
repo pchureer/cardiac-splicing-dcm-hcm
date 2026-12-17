@@ -254,7 +254,7 @@ def panel_b(ax, et, ypos, ypooled, ytop):
     ax.xaxis.grid(True, color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
     style(ax)
-    ax.set_title("B   Bounded by measurement", loc="left",
+    ax.set_title("B   Limited by technical differences", loc="left",
                  fontsize=8.6, fontweight="bold", pad=8)
 
 
@@ -285,7 +285,7 @@ def main():
              "   comparison, excluded from the pooled estimate, and omitted from panel "
              "B — its 9 remaining samples are a different comparison\n"
              "   from the reference lines, which are measured ON those 24 matched "
-             "pairs. Slopes are interpretable only against the ceilings.\n"
+             "pairs. Slopes are interpretable only against the two reference lines.\n"
              "   Rows are in the same order in both panels, so each cohort can be read "
              "across.",
              fontsize=6.1, color=MUTED, ha="left", va="top", linespacing=1.6)

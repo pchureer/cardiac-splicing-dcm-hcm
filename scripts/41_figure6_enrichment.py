@@ -309,7 +309,7 @@ def panel_a(ax, counts):
                     xy=(.97, .52), xycoords="axes fraction", ha="right", va="center",
                     fontsize=7, color=INK)
     style(ax)
-    ax.set_title("A   Background choice, not biology", loc="left", fontsize=8.6,
+    ax.set_title("A   The result depends on the reference set", loc="left", fontsize=8.6,
                  fontweight="bold", pad=8)
 
 
@@ -387,7 +387,7 @@ def panel_b(ax, C, G, alpha=0.05, ntop=4):
             transform=ax.transAxes, rotation=90, ha="right", va="center",
             fontsize=6.4, color=BLUE, fontweight="bold", linespacing=.9)
     style(ax)
-    ax.set_title("B   Smaller p-values, less meaning", loc="left", fontsize=8.6,
+    ax.set_title("B   Whole genome vs tested genes", loc="left", fontsize=8.6,
                  fontweight="bold", pad=19)
     ax.text(0, 1.012, f"leading terms of the “{'/'.join(sorted(QUERY_SHOWN))}” query "
                       f"list under each background", transform=ax.transAxes,
@@ -397,7 +397,7 @@ def panel_b(ax, C, G, alpha=0.05, ntop=4):
 def panel_c(ax):
     """The trap. Text, because the content IS the argument."""
     ax.axis("off")
-    ax.set_title("C   The attractive terms are the artefact", loc="left",
+    ax.set_title("C   Genes with two or more event types", loc="left",
                  fontsize=8.6, fontweight="bold", pad=8)
     ax.text(0, .975, f"the {FG_MULTI} genes significant in ≥2 event types, tested "
                      f"against:", fontsize=6.8, color=INK2, va="top")
@@ -424,10 +424,10 @@ def panel_c(ax):
     box(0.0, .475, ORANGE, "whole genome", "g:Profiler default",
         f"{FROZEN_MULTI['genome']} terms",
         MULTI_TERMS[:5] + [f"…and {FROZEN_MULTI['genome'] - len(MULTI_TERMS[:5])} more"],
-        "exactly the cardiac story")
+        "the familiar cardiac terms")
     box(.525, .475, BLUE, "tested genes", f"n = {BG_TESTED:,}",
         f"{FROZEN_MULTI['correct']} terms", [],
-        "nothing survives correction")
+        "no significant term")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
 

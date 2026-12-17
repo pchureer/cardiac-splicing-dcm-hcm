@@ -244,3 +244,12 @@ number, and **exit non-zero rather than report** if the frozen number does not r
 A clean run is one that prints its calibration block and then its result. If a script
 exits with `[fatal]`, read the message — it is telling you which assumption failed, and
 it was put there deliberately after that assumption failed once.
+
+---
+
+## Version 1.1
+
+This is version 1.1 (2026-12-17; DOI 10.5281/zenodo.25318954). It adds the additional cohorts, the table of direction
+concordance by cohort and event type, the scripts written since version 1.0 (numbers 172 and above that were not yet
+deposited), and the figure scripts and figures with their final wording. No result of the main analysis changed.
+`CHANGES_v1.1.md` lists every file that was added or replaced. The sections above describe version 1.0 and still apply.

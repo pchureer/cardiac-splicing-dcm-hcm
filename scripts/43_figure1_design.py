@@ -129,7 +129,7 @@ CONTRASTS = [
         ("Fuwai", "HCM 28  vs  donor 9", "hcm"),
         ("Stanford", "HCM 13  vs  donor 6", "hcm"),
     ]),
-    ("Etiology specificity", [
+    ("Comparisons between diseases", [
         ("Colorado", "DCM 36  vs  ICM 13", "dcm"),
         ("MAGNet", "DCM 166  vs  HCM 28", "disc"),
     ]),
@@ -138,7 +138,7 @@ CONTRASTS = [
     # individuals, split
     # 10 DCM / 14 NF, run three ways at identical group sizes. A reader who sees only
     # "DCM 5 vs NF 4" cannot locate the number quoted in the Results.
-    ("Platform vs sampling — the matched-pair panel", [
+    ("Two studies vs one study — the matched-pair panel", [
         ("MAGNet → LBNL",
          f"same 24 individuals, 10 DCM vs 14 NF   → slope {_F1_PLATFORM:.3f}",
          "prep"),
@@ -146,7 +146,7 @@ CONTRASTS = [
          f"different individuals, 10 DCM vs 14 NF   → slope {_F1_PEOPLE:.3f}",
          "prep"),
     ]),
-    ("Prep robustness — not replication", [
+    ("Library-preparation check — not replication", [
         ("LBNL", "DCM 5  vs  NF 4   (the 9 samples left after exclusion)", "prep"),
     ]),
 ]
@@ -225,7 +225,7 @@ def panel_a(ax):
     # right border, which reads as a rendering fault rather than a tight fit
     ax.text(x0 + bw / 2, 69.4,
             f"Genotype-identity screen:  all {GENOTYPED} samples ({shown} shown),  "
-            f"{SNVS:,} SNVs,  KING kinship + IBS0,  mutual-best-partner rule",
+            f"{SNVS:,} SNVs,  KING kinship + IBS0,  closest-match rule",
             ha="center", va="center", fontsize=6.0, color=INK)
     ax.text(x0 + bw / 2, 65.4,
             f"{N_EXCLUDED} samples excluded:   {N_OVERLAP} MAGNet↔LBNL same "
@@ -269,7 +269,7 @@ def panel_b(ax):
     HEAD, ROW, GAP = 4.0, 5.5, 1.2
     y = 94
     for head, items in CONTRASTS:
-        quiet = head.startswith("Prep")
+        quiet = head.startswith("Library-preparation")
         ax.plot([1.2, 1.2], [y - HEAD - ROW * len(items) + 2.6, y + 2.4],
                 color=ORANGE if quiet else BLUE, linewidth=1.9,
                 alpha=.55 if quiet else .85, solid_capstyle="round")

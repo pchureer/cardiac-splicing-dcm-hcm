@@ -76,7 +76,44 @@ GENOTYPE_PATTERNS = [
     r"\bvariant",
     r"(^|/)ase(_|/)",                          # ase/ and ase_counts.tsv
     r"_calls\.",
+    # Found in the first git commit (27 Oct, before any push): tables/validation/
+    # {rna,wes,matched}.final.tsv -- per-sample TTN/DSC2 truncating-variant calls
+    # (sample, assay, gene, chr:pos, ref>alt, consequence). Innocuous names, so the
+    # name rules missed them; content_looks_like_variant_calls() below is the real fix.
+    r"(^|/)validation/",
+    r"\.(rna|wes|matched)\.final\.tsv$|(^|/)(rna|wes|matched)\.final\.tsv$",
 ]
+
+# Content signature of a per-sample variant table, checked on every text file
+# small enough to read (names are not a reliable guard -- see above). A ref>alt
+# beside a chr:pos, or an ANNOVAR/VEP consequence word. rMATS event tables carry
+# chr:pos coordinates but never a ref>alt or a consequence term.
+VARIANT_CONTENT = re.compile(
+    r"chr([0-9]{1,2}|X|Y|M):[0-9]+\s+[ACGT-]+>[ACGT-]*"
+    r"|\bframeshift (insertion|deletion|variant)\b|\bstop(gain|loss)\b"
+    r"|\bnonsynonymous\b|\bmissense_variant\b|\bsplice_(donor|acceptor)_variant\b",
+    re.IGNORECASE)
+VARIANT_SNIFF_MAX_BYTES = 200 << 20     # read the head of anything up to 200 MB
+VARIANT_SNIFF_LINES = 400
+
+
+def content_looks_like_variant_calls(full):
+    """Reason string if the head of a text file reads like per-sample variant calls."""
+    if full.suffix.lower() not in (".tsv", ".csv", ".txt", ".md", ".bed", ".tab"):
+        return None
+    try:
+        if full.stat().st_size > VARIANT_SNIFF_MAX_BYTES:
+            return None
+        with open(full, "r", errors="replace") as fh:
+            for i, line in enumerate(fh):
+                if i >= VARIANT_SNIFF_LINES:
+                    break
+                m = VARIANT_CONTENT.search(line)
+                if m:
+                    return f"content: variant-call signature {m.group(0)!r} at line {i + 1}"
+    except OSError:
+        return None
+    return None
 
 # Files that LOOK genotype-derived but are the published summary, and so are
 # deposited. Checked by G7 for size before being trusted.
@@ -98,6 +135,9 @@ EXCLUDE_PATTERNS = [
     r"_bams_dedup\.txt$",                      # superseded exclusion strategy
     r"\.log$",
     r"slurm-\d+\.out$",
+    r"(^|/)\.[^/]",     # dotfiles anywhere (e.g. tables/.annotation_harvest.tsv: scratch
+                        # with absolute cluster paths). .gitignore is STATIC, written by
+                        # this script, never copied -- so it is not affected by this rule.
 ]
 
 # The event tables: large, Zenodo-only.
@@ -138,7 +178,10 @@ def genotype_refusal(full, rel):
         if stem.with_suffix(".bim").exists() or stem.with_suffix(".fam").exists():
             return ".bed beside a .bim/.fam (PLINK genotype triple)"
         return None
-    return matches(rel, GENOTYPE_PATTERNS)
+    why = matches(rel, GENOTYPE_PATTERNS)
+    if why:
+        return why
+    return content_looks_like_variant_calls(full)
 
 
 def sha256(path, chunk=1 << 20):
@@ -169,6 +212,9 @@ def say(*a):
 
 # ---------------------------------------------------------------- discovery
 
+SKIP_ABS = set()      # absolute directories the walk never enters (filled in main: --out)
+
+
 def collect(root, allow_paths):
     """Walk root once and bucket every file. Returns (buckets, refused)."""
     buckets = {"scripts": [], "patches": [], "cluster": [],
@@ -178,9 +224,12 @@ def collect(root, allow_paths):
     big_tables = []
 
     for dirpath, dirnames, filenames in os.walk(root):
-        # don't descend into a deposit we previously built, or into .git
+        # don't descend into a deposit we previously built, or into .git. The
+        # --out directory itself is skipped whatever it is called (deposit_pkg/),
+        # otherwise a second run would harvest its own previous output.
         dirnames[:] = [d for d in dirnames
-                       if d not in {".git", "deposit", "node_modules"}]
+                       if d not in {".git", "deposit", "node_modules"}
+                       and (Path(dirpath) / d).resolve() not in SKIP_ABS]
         for fn in sorted(filenames):
             full = Path(dirpath) / fn
             rel = str(full.relative_to(root))
@@ -827,6 +876,7 @@ def main():
     say(f"mode : {'APPLY' if a.apply else 'DRY RUN'}"
         f"{' +events' if a.with_events else ' (events listed, not copied)'}")
 
+    SKIP_ABS.add(out)
     buckets, ref_geno, ref_excl, big_tables = collect(root, set(a.allow_path))
 
     say("\n--- discovered ---")

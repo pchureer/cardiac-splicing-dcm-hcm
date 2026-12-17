@@ -150,7 +150,7 @@ def panel_a(ax, T, et, fdr, mind, nlab):
     # The counts live in the title. Inside the axes they collide with the lobes at the
     # bottom and with the labelled points at the top -- there is no reliably empty
     # region in a volcano.
-    ax.set_title(f"A   Discovery ({et}):  {ndn:,} down, {nup:,} up", loc="left",
+    ax.set_title(f"A   {et} in DCM:  {ndn:,} lower, {nup:,} higher", loc="left",
                  fontsize=8.6, fontweight="bold", pad=8)
     return nup, ndn
 

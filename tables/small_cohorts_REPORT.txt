@@ -1,0 +1,50 @@
+ADDITIONAL COHORTS - Amsterdam (PRJNA533243), Naples (PRJNA291619), GSE89714 (PRJNA352990)
+discovery tables: *_v2filtered_rl125; selection FDR < 0.05 and |dPSI| >= 0.1; exon-level collapse as in 45_cohort_slopes.py
+discovery-significant skipped exons: 813 (published: 813); median |dPSI| 0.130
+
+GATE 2  the published skipped-exon concordances, recomputed here
+        Colorado  311/385   published 311/385   exact
+        Brigham   298/364   published 298/364   exact
+        Fuwai     422/596   published 422/596   exact
+        Stanford  345/455   published 345/455   exact
+        PASS - the code reproduces Table 2; the numbers below are the same statistic
+
+PRIMARY (pre-specified): direction concordance with the discovery contrast, skipped exons
+        cohort     contrast         n      tested  measurable  same  pct    Wilson 95%      P(one-sided, vs 50%)   Deming   r
+        Amsterdam  DCM vs control   3 v 3   12541    260/813   184   70.8%   65.0- 76.0%     8.28e-12              0.366   0.41
+        Amsterdam  HCM vs control   3 v 3   16872    356/813   252   70.8%   65.9- 75.3%     1.32e-15              0.440   0.42
+        Naples     DCM vs control   2 v 4   18974    380/813   276   72.6%   67.9- 76.9%     2.13e-19              0.509   0.44
+        GSE89714   HCM vs control   5 v 4    4547    101/813    57   56.4%   46.7- 65.7%        0.116              0.225   0.25
+        (for scale: the four published cohorts are 70.8-81.9% on 364-596 measurable events)
+
+        other event classes, same statistic (descriptive)
+        Amsterdam  DCM vs control   MXE     14/25    56.0%  P 0.345
+        Amsterdam  DCM vs control   A3SS    21/28    75.0%  P 0.00627
+        Amsterdam  DCM vs control   A5SS    17/23    73.9%  P 0.0173
+        Amsterdam  DCM vs control   RI      30/40    75.0%  P 0.00111
+        Amsterdam  HCM vs control   MXE     22/34    64.7%  P 0.0607
+        Amsterdam  HCM vs control   A3SS    31/40    77.5%  P 0.00034
+        Amsterdam  HCM vs control   A5SS    20/29    69.0%  P 0.0307
+        Amsterdam  HCM vs control   RI      33/47    70.2%  P 0.00397
+        Naples     DCM vs control   MXE     26/46    56.5%  P 0.231
+        Naples     DCM vs control   A3SS    25/43    58.1%  P 0.18
+        Naples     DCM vs control   A5SS    23/34    67.7%  P 0.0288
+        Naples     DCM vs control   RI      31/52    59.6%  P 0.106
+        GSE89714   HCM vs control   MXE      7/12    58.3%  P 0.387
+        GSE89714   HCM vs control   A3SS    11/16    68.8%  P 0.105
+        GSE89714   HCM vs control   A5SS     4/7     57.1%  P 0.5
+        GSE89714   HCM vs control   RI      18/21    85.7%  P 0.000745
+
+SECONDARY 1: Amsterdam DCM vs HCM, skipped exons (3 v 3; NOT a test of the null - see the power line)
+        tested 14,616; FDR < 0.05: 2; FDR < 0.05 and |dPSI| >= 0.10: 1
+        power: of 813 discovery exons, 308 measurable here; minimum detectable |dPSI| at 80% power: median 0.18 (10th-90th percentile 0.07-0.41);
+               110 of 308 (36%) could have detected the discovery median effect of 0.13   [MAGNet DCM vs HCM: 74%, median 0.09]
+               observed median |dPSI| on those exons: 0.051
+
+SECONDARY 2: Amsterdam DCM-vs-control against HCM-vs-control on discovery exons
+        same direction in 198/254 = 78.0%
+        NULL BASELINE IS 66.7%, NOT 50%: both contrasts share the same 3 controls (null correlation 0.50).
+        Only the excess over 66.7% is evidence of agreement between the two diseases.
+
+NOT DONE BY DESIGN: no pooling with the four published cohorts; no sample excluded; no covariates.
+[write] small_cohorts_concordance.tsv

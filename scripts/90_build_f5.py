@@ -20,7 +20,7 @@ that doc warns the 2-D and 3-D schemes must never be mixed.
 
 WHAT THIS VERSION DRAWS INSTEAD
 -------------------------------
-The quantity the paper reports, everywhere: **the margin above the GAPDH floor, with a
+The quantity the paper reports, everywhere: **the margin above the GAPDH control, with a
 paired-bootstrap confidence interval.** That change does most of the work on its own —
 with margin = delta − floor, the housekeeping floor sits at zero by construction, so
 "no candidate separates from the control" is read directly off the figure instead of
@@ -558,13 +558,13 @@ def main():
         axB.text(hi + .012, y, f"{m:+.3f}  ({lo:+.3f}, {hi:+.3f})",
                  va="center", fontsize=8.5, color=INK2)
     axB.axvline(0, color=FLOORC, lw=1.4, ls="--", zorder=1)
-    axB.text(0, 1.52, "GAPDH floor", ha="center", fontsize=8.5, color=INK2)
+    axB.text(0, 1.52, "GAPDH control", ha="center", fontsize=8.5, color=INK2)
     axB.set_yticks(ys)
     axB.set_yticklabels(["skipped exons", "mutually exclusive exons"])
     axB.set_ylim(-.7, 1.75)
     axB.set_xlim(-.20, .26)
-    axB.set_xlabel("margin above the housekeeping floor  (median |$t$|)")
-    axB.set_title("B   RBM20's targets do not clear the floor", pad=10)
+    axB.set_xlabel("margin over the GAPDH control  (median |$t$|)")
+    axB.set_title("B   RBM20's targets do not exceed GAPDH", pad=10)
     axB.grid(axis="x", color=GRID, lw=.7)
     axB.set_axisbelow(True)
     for s in ("top", "right", "left"):
@@ -589,13 +589,13 @@ def main():
             axC.plot([lo, hi], [y, y], color=col, lw=1.8, solid_capstyle="round", zorder=2)
             axC.plot([m], [y], "o", ms=6.5, color=col, mec=SURF, mew=1.5, zorder=3)
     axC.axvline(0, color=FLOORC, lw=1.6, ls="--", zorder=1)
-    axC.text(0, len(order) - .32, f"{FLOOR_GENE} floor", ha="center", fontsize=8.5,
+    axC.text(0, len(order) - .32, f"{FLOOR_GENE} control", ha="center", fontsize=8.5,
              color=INK2, bbox=dict(facecolor=SURF, edgecolor="none", pad=1.5))
     axC.set_yticks([ypos[g] for g in order])
     axC.set_yticklabels(order)
     axC.set_ylim(-.8, len(order) + .05)
-    axC.set_xlabel("margin above the housekeeping floor  (median |$t$|)")
-    axC.set_title("C   No candidate separates from the floor after correction")
+    axC.set_xlabel("margin over the GAPDH control  (median |$t$|)")
+    axC.set_title("C   No candidate exceeds GAPDH after correction")
     axC.grid(axis="x", color=GRID, lw=.7)
     axC.set_axisbelow(True)
     for s_ in ("top", "right", "left"):
