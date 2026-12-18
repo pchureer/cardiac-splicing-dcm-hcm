@@ -121,3 +121,12 @@ Numbers absent from `scripts/`: 94, 153, 154, 191.
 
 Genotype calls, the per-pair kinship tables (main screen and extension), per-sample variant tables and
 allele-specific counts. See README section 5.
+
+## Added before publication
+
+Three files were added to version 1.1 on the day it was made, before the Zenodo record was published. The tag v1.1
+was moved to the commit that holds them; the archive on Zenodo is made from that commit.
+
+- `tables/adapters.fa`: the adapter file named by all 720 per-sample trimming scripts of this project (158 sequences, md5 `bc8695df12649aa8dc45b784a3e4bddc`). Version 1.0 did not hold it.
+- `scripts/cluster/209_pre_appeal_checks.sh`: read-only checks of Table S13 and of the adapter file.
+- `scripts/210_add_adapter_to_v1_1.py`: the script that added these files.
